@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+void count(int amount, int *notes)
+{
+    notes[0] = amount / 5000;   
+    amount = amount % 5000;
+
+    notes[1] = amount / 1000;  
+    amount = amount % 1000;
+
+    notes[2] = amount / 500;    
+}
+
+int main()
+{
+    int amount;
+    int notes[3];   
+    int *ptr = notes;
+
+    printf("Enter the withdrawal amount: ");
+    scanf("%d", &amount);
+
+    
+    if (amount % 50 != 0)
+    {
+        printf("Error! Amount must be a multiple of 50.\n");
+    }
+    else
+    {
+        count(amount, ptr);
+
+        
+        printf("Rs.5000 notes: %d\n", notes[0]);
+        printf("Rs.1000 notes: %d\n", notes[1]);
+        printf("Rs.500 notes : %d\n", notes[2]);
+    }
+
+    return 0;
+}
+
+
+    
